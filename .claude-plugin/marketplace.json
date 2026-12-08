@@ -5,7 +5,7 @@
     {
       "name": "kicad-rulebook",
       "source": "./",
-      "description": "KiCad design rules that check themselves: checks, review, BOM and pricing, JLC output, assembly guides."
+      "description": "KiCad design rules that check themselves: checks, review, BOM and pricing, Gerbers for fabrication, assembly guides."
     }
   ]
 }

@@ -94,6 +94,17 @@ def cmd_search(a):
     return 0
 
 
+def cmd_fab(a):
+    from .fab import gerbers
+    p = _project(a.project)
+    out = Path(a.output or (p.dir / "fab"))
+    res = gerbers.package(p, out, pos=a.pos)
+    for k, v in res.items():
+        print(f"{k}: {v}")
+    print("Open the zip in a Gerber viewer (KiCad's GerbView or the fab's own) before ordering (rule FAB-001).")
+    return 0
+
+
 def cmd_jlc(a):
     from .fab import jlc
     p = _project(a.project)
@@ -233,7 +244,13 @@ def main(argv=None):
     s.add_argument("--supplier")
     s.set_defaults(fn=cmd_search)
 
-    s = sub.add_parser("jlc", help="Gerbers + drill zip, and BOM/CPL for JLC PCBA")
+    s = sub.add_parser("fab", help="Gerbers + drill zip for any board house (all copper layers)")
+    proj(s)
+    s.add_argument("-o", "--output", help="output folder (default: <project>/fab)")
+    s.add_argument("--pos", action="store_true", help="also write a pick-and-place file (KiCad CSV)")
+    s.set_defaults(fn=cmd_fab)
+
+    s = sub.add_parser("jlc", help="the fab zip plus BOM/CPL in JLC PCBA format")
     proj(s)
     s.add_argument("-o", "--output", help="output folder (default: <project>/fab/jlc)")
     s.add_argument("--no-pcba", action="store_true")

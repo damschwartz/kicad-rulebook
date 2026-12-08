@@ -2,7 +2,7 @@
 
 **Reglas de diseño para KiCad que se comprueban solas.** Un reglamento de reglas prácticas de esquema y PCB, cada
 una con el fallo real que la originó, y las herramientas para aplicarlas: comprobaciones automáticas, BOM y precios,
-salida para JLC y guías de montaje imprimibles con casillas que se pueden marcar.
+Gerbers para cualquier fabricante y guías de montaje imprimibles con casillas que se pueden marcar.
 
 Funciona como herramienta de línea de comandos (`krb`), como servidor MCP y como plugin de Claude Code. Es general
 para KiCad: las reglas se agrupan por **dominio** (general, alimentación, audio analógico, alta tensión y válvulas,
@@ -27,7 +27,9 @@ MCU y digital, señal mixta, fabricación y montaje), y cada placa activa solo l
   en el mismo informe.
 - **BOM y compras:** BOM agrupada; CSV para Mouser (cantidad en la primera columna) y DigiKey; precio, stock, estado
   y pedido mínimo con las APIs de los distribuidores.
-- **JLC:** zip de Gerbers y taladros, BOM y CPL para PCBA con corrección de rotaciones.
+- **Fabricación:** zip de Gerbers y taladros para cualquier fabricante (JLCPCB, PCBWay, OSH Park, Aisler,
+  Eurocircuits…), con todas las capas de cobre de la placa y, si se pide, el fichero de posiciones. Para el montaje
+  en JLC, la BOM y el CPL en su formato con corrección de rotaciones.
 - **Guía de montaje:** PDF con la lista en orden de montaje, código de colores de las resistencias y **casillas de
   formulario reales** (se marcan en Vista Previa, Acrobat o el navegador, y se guardan), más el mapa de la placa.
 - **Revisión de diseño:** paquete (netlist + informe + reglas) para una revisión con un LLM; dentro de Claude Code
@@ -61,7 +63,7 @@ de [`skills/`](skills/) son carpetas que llaman al comando `krb`, así que neces
 | `check-project` | Pasa las comprobaciones, el ERC y el DRC, y explica cada fallo con su arreglo. |
 | `schematic-readability` | Sin textos pisados, dibujo centrado, notas separadas y ERC limpio, con las comprobaciones que lo demuestran. |
 | `design-review` | Revisión del diseño por orden de riesgo, más allá de las comprobaciones automáticas. |
-| `bom-and-sourcing` | BOM, precios, stock, cantidad mínima, sustitutos, ficheros para proveedores y para JLC. |
+| `bom-and-sourcing` | BOM, precios, stock, cantidad mínima, sustitutos, ficheros para proveedores, Gerbers y ficheros de montaje para JLC. |
 | `assembly-guide` | La guía de montaje imprimible con casillas y mapa de la placa. |
 
 Copia las carpetas que quieras en la carpeta de skills de tu agente (en Claude Code, `~/.claude/skills/` o
@@ -75,7 +77,8 @@ krb rules show SCH-011            # una regla con su porqué
 krb init                          # crea krb.toml con los dominios detectados
 krb bom -f mouser -n 5 -o mouser.csv
 krb price -n 5                    # stock, precio, estado, pedido mínimo
-krb jlc                           # Gerbers + BOM/CPL para JLC
+krb fab --pos                     # Gerbers + taladros para cualquier fabricante, y posiciones
+krb jlc                           # el mismo zip + BOM/CPL para el montaje en JLC
 krb assembly --lang es -n 2       # guía de montaje en PDF
 ```
 

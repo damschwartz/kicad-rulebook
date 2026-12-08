@@ -48,7 +48,7 @@ field (rule AUD-007), which keeps the values on the drawing short.
 | `krb.toml` | kicad-rulebook settings, as written by `krb init`. |
 
 There is no board yet. This example covers the schematic-side checks, the BOM and the prices. The board-side
-checks run once a `riaa-preamp.kicad_pcb` exists, and so do `krb jlc` and the assembly guide.
+checks run once a `riaa-preamp.kicad_pcb` exists, and so do `krb fab`, `krb jlc` and the assembly guide.
 
 ## Try it
 

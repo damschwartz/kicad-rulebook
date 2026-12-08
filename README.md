@@ -1,8 +1,8 @@
 # kicad-rulebook
 
 **KiCad design rules that check themselves.** A rulebook of practical PCB and schematic rules, each with the
-real failure that taught it, plus the tools to apply them: automatic checks, BOM and pricing, JLC output and
-printable assembly guides with real checkboxes.
+real failure that taught it, plus the tools to apply them: automatic checks, BOM and pricing, Gerbers for
+any board house and printable assembly guides with real checkboxes.
 
 It runs as a command-line tool (`krb`), as an MCP server and as a Claude Code plugin. It is general to KiCad:
 rules are grouped by **domain** (core, power, analog audio, high voltage and tubes, MCU and digital, mixed signal,
@@ -38,7 +38,7 @@ matching without any warning (rule CORE-011, also checked).
 | **Checks** | About 40 automatic checks on the netlist and the `.kicad_pcb`, plus kicad-cli ERC and DRC (with schematic parity) in the same report. They also cover the ERC settings: no check turned off, and every exclusion has a comment. |
 | **Readable schematics** | The sheets are measured as KiCad draws them: no text over other text, wires or symbols; the drawing centred and clear of the frame and the title block; notes kept clear of the circuit; no wire through a symbol. |
 | **BOM and purchasing** | Grouped BOM, Mouser and DigiKey import files, price/stock/lifecycle/MOQ checks through the distributor APIs. |
-| **JLC** | Gerbers + drill zip, PCBA BOM and CPL with rotation corrections. |
+| **Fabrication** | Gerbers + drill zip for any board house (JLCPCB, PCBWay, OSH Park, Aisler, Eurocircuits…), with every copper layer of the board and an optional pick-and-place file. For JLC assembly, the BOM and CPL in their format with rotation corrections. |
 | **Assembly guide** | PDF: parts list in assembly order with resistor colour codes and **clickable checkboxes**, plus a map of the board with references, values and polarity marks. |
 | **Design review** | A bundle (netlist + report + rules) for an LLM review; inside Claude Code the `design-review` skill does it. |
 
@@ -74,14 +74,14 @@ skills in [`skills/`](skills/) are plain folders that call the `krb` command, so
 | `check-project` | Runs the checks, ERC and DRC and explains each finding with a fix. |
 | `schematic-readability` | No text overlaps, drawing centred, notes clear, ERC clean; with the checks that prove it. |
 | `design-review` | A prioritised review of the design, beyond the automatic checks. |
-| `bom-and-sourcing` | BOM, prices, stock, MOQ, substitutes, supplier and JLC files. |
+| `bom-and-sourcing` | BOM, prices, stock, MOQ, substitutes, supplier files, Gerbers and JLC assembly files. |
 | `assembly-guide` | The printable assembly guide with checkboxes and board map. |
 
 Copy the folders you want into your agent's skills folder (for Claude Code, `~/.claude/skills/` or the project's
 `.claude/skills/`), or install them with `npx skills add damschwartz/kicad-rulebook`.
 
 For other clients, run `krb mcp` as a stdio server. Tools: `check_project`, `run_erc`, `run_drc`, `list_rules`,
-`get_rule`, `make_bom`, `price_bom`, `search_part`, `make_jlc_package`, `make_assembly_guide`, `review_bundle`.
+`get_rule`, `make_bom`, `price_bom`, `search_part`, `make_fab_package`, `make_jlc_package`, `make_assembly_guide`, `review_bundle`.
 Rules are also exposed as resources (`rule://SCH-019`).
 
 ## Use
@@ -93,7 +93,8 @@ krb rules show SCH-011            # one rule, with its why
 krb init                          # write krb.toml with the detected domains
 krb bom -f mouser -n 5 -o mouser.csv     # quantity first, as Mouser needs (rule FAB-005)
 krb price -n 5                    # stock, price, lifecycle, MOQ (DigiKey / Mouser APIs)
-krb jlc                           # Gerbers zip + BOM/CPL for JLC PCBA
+krb fab --pos                     # Gerbers + drill zip for any fab, and a pick-and-place file
+krb jlc                           # the same zip + BOM/CPL in JLC PCBA format
 krb assembly --lang es            # PDF assembly guide with checkboxes
 krb review -o review.md           # material for an LLM design review
 ```

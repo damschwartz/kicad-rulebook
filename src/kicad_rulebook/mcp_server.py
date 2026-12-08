@@ -43,7 +43,11 @@ TOOLS = [
     {"name": "search_part", "description": "Look up one part number at the configured suppliers.",
      "inputSchema": {"type": "object", "properties": {"part": {"type": "string"}, "supplier": {"type": "string"}},
                      "required": ["part"]}},
-    {"name": "make_jlc_package", "description": "Gerbers + drill zip and JLC PCBA BOM/CPL into a folder.",
+    {"name": "make_fab_package", "description": "Gerbers + drill zip for any board house, optionally with a "
+                                         "pick-and-place file.",
+     "inputSchema": {"type": "object", "properties": {"project": PROJECT, "output": {"type": "string"},
+                                                      "pos": {"type": "boolean"}}, "required": ["project"]}},
+    {"name": "make_jlc_package", "description": "The fab zip plus BOM/CPL in JLC PCBA format, into a folder.",
      "inputSchema": {"type": "object", "properties": {"project": PROJECT, "output": {"type": "string"},
                                                       "pcba": {"type": "boolean"}}, "required": ["project"]}},
     {"name": "make_assembly_guide", "description": "PDF assembly guide: parts list with real checkboxes + board map.",
@@ -101,6 +105,12 @@ def call(name: str, args: dict) -> str:
             return "no supplier credentials in the MCP server's environment (see docs/purchasing-apis.md)"
         res = [c.lookup(args["part"]) for c in cl]
         return json.dumps([r.to_dict() if r else None for r in res], indent=2, ensure_ascii=False)
+    if name == "make_fab_package":
+        from .fab import gerbers
+        p = _project(args["project"])
+        out = Path(args.get("output") or (p.dir / "fab"))
+        res = gerbers.package(p, out, pos=bool(args.get("pos", False)))
+        return json.dumps({k: str(v) if isinstance(v, Path) else v for k, v in res.items()}, indent=2, ensure_ascii=False)
     if name == "make_jlc_package":
         from .fab import jlc
         p = _project(args["project"])

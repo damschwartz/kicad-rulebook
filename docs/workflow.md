@@ -39,11 +39,13 @@ Setup of the APIs: [purchasing-apis.md](purchasing-apis.md).
 ## 4. Fabrication
 
 ```sh
-krb jlc                                # Gerbers + drill zip, JLC BOM and CPL (FAB-001, FAB-003)
+krb fab --pos                          # Gerbers + drill zip for any board house, pick-and-place (FAB-001)
+krb jlc                                # for JLC assembly: the same zip + BOM and CPL in JLC's format (FAB-003)
 ```
 
-Print the board 1:1 and try it against the real mechanics before ordering (FAB-011). In JLC's preview, check every
-part's rotation.
+Open the zip in a Gerber viewer (KiCad's GerbView or the fab's own) and check every layer is there. Print the board
+1:1 and try it against the real mechanics before ordering (FAB-011). For JLC assembly, check every part's rotation in
+their preview.
 
 ## 5. Assembly and bring-up
 

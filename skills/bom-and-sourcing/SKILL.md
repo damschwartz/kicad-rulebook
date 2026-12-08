@@ -1,6 +1,6 @@
 ---
 name: bom-and-sourcing
-description: Build a BOM from a KiCad project, check part numbers, prices, stock, lifecycle and MOQ at DigiKey/Mouser, find substitutes and write supplier import files (Mouser, DigiKey) or JLC PCBA files. Use when the user wants to order parts, price a board, or prepare a JLC order.
+description: Build a BOM from a KiCad project, check part numbers, prices, stock, lifecycle and MOQ at DigiKey/Mouser, find substitutes, write supplier import files (Mouser, DigiKey), and export Gerbers for any board house or JLC PCBA files. Use when the user wants to order parts or boards, price a board, export Gerbers, or prepare a fab or JLC order.
 ---
 
 # BOM and sourcing
@@ -14,5 +14,7 @@ description: Build a BOM from a KiCad project, check part numbers, prices, stock
    MOQ above quantity (look for a cut-tape variation), pitch different from the footprint (FAB-004). For substitutes
    use `krb search <part>` and check value, package, pitch and rating before proposing one.
 4. Write the order files: `krb bom -f mouser -n N -o mouser.csv` (quantity first, FAB-005) or `-f digikey`.
-5. JLC: `krb jlc <project>`; then remind the user to check every rotation in JLC's preview (FAB-003) and list the
+5. Boards: `krb fab <project>` writes the Gerbers + drill zip for any board house (`--pos` adds a pick-and-place
+   file). Tell the user to open it in a Gerber viewer and check that every copper layer and the outline are there.
+6. JLC assembly: `krb jlc <project>`; then remind the user to check every rotation in JLC's preview (FAB-003) and list the
    hand-soldered parts and the lines without an LCSC number.

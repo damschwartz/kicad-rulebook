@@ -11,7 +11,7 @@ One Markdown card per rule, in a folder per domain. Front matter: `id`, `domain`
 | `hv-tubes` | High voltage and tubes: clearances, heaters, sockets, grounding |
 | `mcu-digital` | MCUs and logic: programming, reset, clocks, pull-ups, buses, I/O for hardware control |
 | `mixed-signal` | Analogue and digital on one board: placement, returns, clocks |
-| `fab-assembly` | BOM, purchasing, JLC, assembly guides, bring-up |
+| `fab-assembly` | BOM, purchasing, fabrication files, JLC, assembly guides, bring-up |
 
 Levels: **required** (on by default), **recommended** (warning, can be turned off), **preference** (off unless a
 profile turns it on). Browse with `krb rules list [--domain D] [--level L]`; read one with `krb rules show ID`.

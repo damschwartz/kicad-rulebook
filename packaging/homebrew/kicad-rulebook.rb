@@ -4,7 +4,7 @@
 class KicadRulebook < Formula
   include Language::Python::Virtualenv
 
-  desc "KiCad design rules with automatic checks, BOM/pricing, JLC output and assembly guides"
+  desc "KiCad design rules with automatic checks, BOM/pricing, Gerbers and assembly guides"
   homepage "https://github.com/damschwartz/kicad-rulebook"
   url "https://github.com/damschwartz/kicad-rulebook/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "REPLACE_WITH_SHA256_OF_THE_RELEASE_TARBALL"

@@ -22,5 +22,5 @@ This project follows [kicad-rulebook](https://github.com/damschwartz/kicad-ruleb
 ## Files
 
 - `<name>.kicad_sch`, `<name>.kicad_pcb`
-- `fab/`: Gerbers, BOM, JLC files (generated with `krb jlc`)
+- `fab/`: Gerbers and drill zip (`krb fab`); JLC assembly files in `fab/jlc/` (`krb jlc`)
 - `Assembly_<name>.pdf` (generated with `krb assembly`)

@@ -1,4 +1,4 @@
-"""JLCPCB package: Gerbers + drill (zipped), and for PCBA the BOM and CPL in JLC's column format.
+"""JLCPCB package: the fabrication zip (see gerbers.py), and for PCBA the BOM and CPL in JLC's column format.
 
 Only SMD parts go to PCBA by default; through-hole parts are listed for hand soldering. Rotations from KiCad do not
 always match JLC's library (rule FAB-003): known offsets are applied and the result must still be checked in JLC's
@@ -7,17 +7,13 @@ preview before paying.
 from __future__ import annotations
 
 import csv
-import os
 import re
-import tempfile
-import zipfile
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .. import kicad
 from ..bom import Line, build, natural
-
-LAYERS_2 = "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+from . import gerbers
 
 # Footprint name regex -> degrees to add for JLC. Starting point only: confirm each in JLC's 3D preview.
 ROTATION_OFFSETS: List[Tuple[str, float]] = [
@@ -25,15 +21,6 @@ ROTATION_OFFSETS: List[Tuple[str, float]] = [
     (r"^MSOP-", 270), (r"^SOP-", 270), (r"^QFN-", 270), (r"^LQFP-", 270), (r"^CP_Elec_", 180), (r"^D_SOD-123", 180),
     (r"^SOD-123", 180),
 ]
-
-
-def gerbers_zip(pcb: Path, out_zip: Path, layers: str = LAYERS_2) -> Path:
-    with tempfile.TemporaryDirectory(prefix="krb_gerber_") as d:
-        kicad.gerbers(pcb, d, layers)
-        with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as z:
-            for f in sorted(os.listdir(d)):
-                z.write(os.path.join(d, f), f)
-    return out_zip
 
 
 def _rot(fp_name: str, rot: float, extra: Dict[str, float]) -> float:
@@ -77,8 +64,7 @@ def pcba(lines: List[Line], pos_csv: Path, outdir: Path, name: str, hand: List[s
 
 
 def package(project, outdir: Path, with_pcba: bool = True, hand: List[str] = (), all_parts: bool = False) -> dict:
-    outdir.mkdir(parents=True, exist_ok=True)
-    res = {"gerbers": gerbers_zip(project.pcb, outdir / f"{project.name}_gerbers.zip")}
+    res = gerbers.package(project, outdir)
     if with_pcba and project.has_sch:
         pos = outdir / f"{project.name}_pos.csv"
         kicad.positions(project.pcb, str(pos))

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "kicad-rulebook"
 dynamic = ["version"]
-description = "KiCad design rules with automatic checks, BOM and purchasing, JLC output and assembly guides (CLI, MCP server and Claude Code plugin)"
+description = "KiCad design rules with automatic checks, BOM and purchasing, Gerbers for fabrication and assembly guides (CLI, MCP server and Claude Code plugin)"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

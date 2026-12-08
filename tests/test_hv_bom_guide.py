@@ -35,3 +35,11 @@ def test_bom_and_mouser_quantity_first():
     assert len(lines) == 1 and lines[0].qty == 2 and lines[0].smd
     m = bom.to_mouser(lines, boards=3).splitlines()
     assert m[0].startswith("Quantity,") and m[1].startswith("6,")
+
+
+def test_fab_layers_follow_the_board():
+    from kicad_rulebook.fab.gerbers import layers_for
+    assert layers_for(["F.Cu", "B.Cu"]).split(",")[:2] == ["F.Cu", "B.Cu"]
+    four = layers_for(["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]).split(",")
+    assert {"In1.Cu", "In2.Cu", "Edge.Cuts", "F.Mask", "B.Mask"} <= set(four)
+    assert layers_for([]).startswith("F.Cu,B.Cu,")

@@ -1,0 +1,11 @@
+{
+  "name": "kicad-rulebook",
+  "owner": { "name": "kicad-rulebook contributors" },
+  "plugins": [
+    {
+      "name": "kicad-rulebook",
+      "source": "./",
+      "description": "KiCad design rules that check themselves: checks, review, BOM and pricing, JLC output, assembly guides."
+    }
+  ]
+}

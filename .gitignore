@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.cache/
+.pytest_cache/
+# outputs that should never be committed
+*-backups/
+fab/jlc/
+**/digikey/*.json
+*.kicad_prl
+fp-info-cache
+*.lck
+fp-info-cache
+*.kicad_prl
+_netlist.xml

@@ -1,0 +1,10 @@
+{
+  "name": "kicad-rulebook",
+  "version": "0.1.0",
+  "description": "KiCad design rules with automatic checks, LLM design review, BOM and supplier pricing, JLC output and assembly guides with checkboxes.",
+  "author": { "name": "kicad-rulebook contributors" },
+  "homepage": "https://github.com/damschwartz/kicad-rulebook",
+  "repository": "https://github.com/damschwartz/kicad-rulebook",
+  "license": "MIT",
+  "keywords": ["kicad", "pcb", "electronics", "drc", "erc", "bom", "jlcpcb", "audio", "mcu"]
+}

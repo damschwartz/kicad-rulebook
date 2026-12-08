@@ -1,0 +1,36 @@
+# kicad-rulebook project settings. Everything is optional.
+# Domains that apply to this board (omit to auto-detect: core + power + whatever is found).
+# core, power, analog-audio, hv-tubes, mcu-digital, mixed-signal, fab-assembly
+domains = ["core", "power", "analog-audio", "fab-assembly"]
+
+# Only if the schematic is not <project>.kicad_sch (e.g. two boards drawn from one schematic):
+# schematic = "main.kicad_sch"
+
+# Preference profile: style choices are off unless a profile (or `prefer`) turns them on.
+# Built-in profiles: example-studio, minimal.
+# profile = "example-studio"
+# prefer = ["SCH-006"]          # extra preference rules to check
+
+[refs]
+# Reference numbers allowed for new parts (e.g. in a clone that keeps the original references).
+# range = [640, 699]
+
+[checks]
+# Turn a rule off, or change its severity:
+# "AUD-013" = "off"
+# "PWR-001" = "warning"
+
+[params]
+# decoupling_max_mm = 6.0      # PWR-001 on the PCB: cap-to-pin distance
+# crystal_max_mm = 10.0        # MCU-001
+# guard_mm = 1.5               # PCB-016
+
+[hv.nets]
+# Working voltage per net, for hv-tubes clearance checks (IPC-2221B):
+# "B+" = 300
+# "HEATER" = 60
+
+[assembly]
+# title = "My board"
+# language = "en"             # en | es
+# notes = { "R1 R2" = "0.1 %: do not mix with 1 %" }

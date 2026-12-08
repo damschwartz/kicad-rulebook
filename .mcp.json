@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kicad-rulebook": {
+      "command": "krb",
+      "args": ["mcp"]
+    }
+  }
+}

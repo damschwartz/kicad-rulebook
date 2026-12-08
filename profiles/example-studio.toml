@@ -1,0 +1,32 @@
+# Example profile: the preferences of the studio where these rules were collected
+# (hand-assembled analogue and control boards, small runs). Copy it and make your own.
+name = "example-studio"
+description = "Hand-assembled analogue/control boards: A3 sheets, generous tracks, panel-mounted XLRs."
+
+# Preference rules switched on by this profile
+prefer = [
+  "SCH-005",  # drawing centred on the sheet
+  "SCH-006",  # A3 sheets
+  "SCH-007",  # one single-sheet schematic per module
+  "PCB-004",  # no autorouter
+  "PCB-005",  # generous track widths
+  "PCB-007",  # parallel buses, long 45° bends
+  "PCB-022",  # reference size and position
+  "FP-002",   # 0207 resistors at 12.7 mm
+  "FP-006",   # 0805 / SOIC by default
+  "AUD-013",  # XLR on the panel (not on the PCB)
+  "AUD-014",  # rotary switches on the panel
+  "FAB-002",  # default JLC order options
+]
+
+[params]
+signal_min_width_mm = 0.5
+power_min_width_mm = 0.8
+decoupling_max_mm = 6.0
+silk_min_height_mm = 0.8
+silk_min_stroke_mm = 0.15
+
+[choices]
+xlr = "panel"            # AUD-013: "panel" | "pcb"
+sheet = "A3"
+default_smd = "0805"

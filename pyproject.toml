@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kicad-rulebook"
+dynamic = ["version"]
+description = "KiCad design rules with automatic checks, BOM and purchasing, JLC output and assembly guides (CLI, MCP server and Claude Code plugin)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "kicad-rulebook contributors" }]
+keywords = ["kicad", "pcb", "erc", "drc", "bom", "jlcpcb", "mcp", "claude-code", "electronics", "audio"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = ["tomli>=1.1; python_version < '3.11'"]
+
+[project.optional-dependencies]
+pdf = ["PyMuPDF>=1.23"]
+all = ["PyMuPDF>=1.23"]
+dev = ["pytest>=7", "PyMuPDF>=1.23"]
+
+[project.scripts]
+krb = "kicad_rulebook.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/damschwartz/kicad-rulebook"
+Issues = "https://github.com/damschwartz/kicad-rulebook/issues"
+
+[tool.hatch.version]
+path = "src/kicad_rulebook/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kicad_rulebook"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "kicad_rulebook/data/rules"
+"profiles" = "kicad_rulebook/data/profiles"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

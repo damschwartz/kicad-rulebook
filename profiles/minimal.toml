@@ -1,0 +1,4 @@
+# Minimal profile: no style preferences, only required and recommended rules.
+name = "minimal"
+description = "No preferences: required and recommended rules only."
+prefer = []

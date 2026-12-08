@@ -1,0 +1,16 @@
+# Profile for machine-assembled, dense boards (JLC PCBA style).
+name = "dense-smd"
+description = "Machine-assembled dense boards: small packages, default widths, XLR on the PCB."
+prefer = ["FAB-002"]
+
+[params]
+decoupling_max_mm = 3.0
+power_min_width_mm = 0.4
+max_vias_per_signal = 4
+
+[checks]
+"FP-001" = "off"      # TO-92 wide footprint only matters for hand soldering
+
+[choices]
+xlr = "pcb"
+default_smd = "0603"

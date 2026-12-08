@@ -52,6 +52,21 @@ Plugin de Claude Code:
 
 Solo el servidor MCP: `claude mcp add kicad-rulebook -- krb mcp`.
 
+Solo las skills (cualquier agente que lea skills `SKILL.md`: Claude Code, Cursor, Copilot, Codex y otros). Las seis
+de [`skills/`](skills/) son carpetas que llaman al comando `krb`, así que necesitan la herramienta instalada:
+
+| Skill | Qué hace |
+|---|---|
+| `kicad-design` | Reglas y forma de trabajar al dibujar o editar un esquema o una placa. |
+| `check-project` | Pasa las comprobaciones, el ERC y el DRC, y explica cada fallo con su arreglo. |
+| `schematic-readability` | Sin textos pisados, dibujo centrado, notas separadas y ERC limpio, con las comprobaciones que lo demuestran. |
+| `design-review` | Revisión del diseño por orden de riesgo, más allá de las comprobaciones automáticas. |
+| `bom-and-sourcing` | BOM, precios, stock, cantidad mínima, sustitutos, ficheros para proveedores y para JLC. |
+| `assembly-guide` | La guía de montaje imprimible con casillas y mapa de la placa. |
+
+Copia las carpetas que quieras en la carpeta de skills de tu agente (en Claude Code, `~/.claude/skills/` o
+`.claude/skills/` del proyecto), o instálalas con `npx skills add damschwartz/kicad-rulebook`.
+
 ## Uso
 
 ```sh

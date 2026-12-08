@@ -12,7 +12,8 @@ equaliser clone assembled by JLC, and an amplifier kit build), plus two external
 - `krb check`: ~35 automatic checks on the netlist and the board, with kicad-cli ERC and DRC (schematic parity)
   in one report; text, Markdown or JSON; exit code for CI.
 - `krb bom` (CSV, Mouser, DigiKey), `krb price` / `krb search` (DigiKey v4, Mouser), `krb jlc`, `krb assembly`
-  (PDF with real form checkboxes), `krb review`, `krb mcp` (MCP server), Claude Code plugin with four skills.
+  (PDF with real form checkboxes), `krb review`, `krb mcp` (MCP server), Claude Code plugin with six skills
+  (also usable on their own in any agent that reads `SKILL.md` skills).
 
 ### Rules with the incident behind them
 - **CORE-011** Name every net that has a rule. A regenerated schematic renamed an unlabelled net; its net-class

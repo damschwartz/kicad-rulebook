@@ -1,6 +1,6 @@
 {
   "name": "kicad-rulebook",
-  "owner": { "name": "kicad-rulebook contributors" },
+  "owner": { "name": "Damián Schwartz" },
   "plugins": [
     {
       "name": "kicad-rulebook",

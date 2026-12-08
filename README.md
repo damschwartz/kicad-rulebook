@@ -65,6 +65,21 @@ krb doctor                                # finds kicad-cli, PyMuPDF and supplie
 claude mcp add kicad-rulebook -- krb mcp
 ```
 
+**Skills only** (any agent that reads `SKILL.md` skills: Claude Code, Cursor, Copilot, Codex and others). The six
+skills in [`skills/`](skills/) are plain folders that call the `krb` command, so they need the CLI installed:
+
+| Skill | Does |
+|---|---|
+| `kicad-design` | Rules and workflow while drawing or editing a schematic or board. |
+| `check-project` | Runs the checks, ERC and DRC and explains each finding with a fix. |
+| `schematic-readability` | No text overlaps, drawing centred, notes clear, ERC clean; with the checks that prove it. |
+| `design-review` | A prioritised review of the design, beyond the automatic checks. |
+| `bom-and-sourcing` | BOM, prices, stock, MOQ, substitutes, supplier and JLC files. |
+| `assembly-guide` | The printable assembly guide with checkboxes and board map. |
+
+Copy the folders you want into your agent's skills folder (for Claude Code, `~/.claude/skills/` or the project's
+`.claude/skills/`), or install them with `npx skills add damschwartz/kicad-rulebook`.
+
 For other clients, run `krb mcp` as a stdio server. Tools: `check_project`, `run_erc`, `run_drc`, `list_rules`,
 `get_rule`, `make_bom`, `price_bom`, `search_part`, `make_jlc_package`, `make_assembly_guide`, `review_bundle`.
 Rules are also exposed as resources (`rule://SCH-019`).

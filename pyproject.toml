@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
-authors = [{ name = "kicad-rulebook contributors" }]
+authors = [{ name = "Damián Schwartz" }]
 keywords = ["kicad", "pcb", "erc", "drc", "bom", "jlcpcb", "mcp", "claude-code", "electronics", "audio"]
 classifiers = [
   "Development Status :: 3 - Alpha",

@@ -1,0 +1,19 @@
+* Discrete parts for audio-circuit-lab. Gummel-Poon parameters written for this project from datasheet
+* typical figures (hFE, VA, fT, Cob, noise), not copied from vendor or third-party model files. MIT licence.
+* Good for gain, frequency response, noise and low-order distortion of small-signal audio stages; not for
+* temperature drift or breakdown.
+*
+* BC550C / BC850C class: low-noise NPN, hFE ~550, fT ~250 MHz, rbb' ~120 ohm
+.model BC550C_L npn (IS=7f BF=550 NF=1 VAF=80 IKF=0.12 ISE=12f NE=1.5 BR=8 NR=1 VAR=20 IKR=0.05
++ RB=120 RBM=60 IRB=1m RE=0.3 RC=0.8 CJE=11p VJE=0.7 MJE=0.33 CJC=4p VJC=0.6 MJC=0.33
++ TF=0.55n XTF=2 VTF=4 ITF=0.1 TR=10n KF=2e-16 AF=1 XTB=1.5 EG=1.11)
+* BC560C / BC860C class: low-noise PNP, hFE ~500, fT ~200 MHz, rbb' ~100 ohm
+.model BC560C_L pnp (IS=9f BF=500 NF=1 VAF=60 IKF=0.1 ISE=15f NE=1.5 BR=7 NR=1 VAR=15 IKR=0.05
++ RB=100 RBM=50 IRB=1m RE=0.35 RC=0.9 CJE=13p VJE=0.7 MJE=0.33 CJC=6p VJC=0.6 MJC=0.4
++ TF=0.7n XTF=2 VTF=4 ITF=0.1 TR=12n KF=2e-16 AF=1 XTB=1.5 EG=1.11)
+* BD139 / BCP56 class: medium-power NPN, hFE ~150 at 50 mA, fT ~150 MHz
+.model BD139_L npn (IS=0.1p BF=150 NF=1 VAF=100 IKF=1.2 ISE=1p NE=1.6 BR=10 NR=1 VAR=30 IKR=0.5
++ RB=5 RE=0.1 RC=0.15 CJE=110p VJE=0.75 MJE=0.35 CJC=30p VJC=0.6 MJC=0.35
++ TF=1n XTF=4 VTF=6 ITF=1 TR=50n XTB=1.5 EG=1.11)
+* 1N4148 / 1N4148W class small-signal diode
+.model D1N4148_L D (IS=4n RS=0.6 N=1.85 CJO=3.5p M=0.3 VJ=0.7 TT=8n BV=100 IBV=1u)

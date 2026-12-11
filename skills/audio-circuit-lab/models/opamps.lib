@@ -1,0 +1,41 @@
+* Behavioural op-amp models for audio-circuit-lab. MIT licence.
+* Built from datasheet typical figures: open-loop gain, gain-bandwidth, slew rate, voltage and current noise,
+* output swing and supply current. They show gain, frequency response, noise, slew limiting and clipping.
+* They do NOT model the IC's own distortion below clipping: for THD figures of an IC, use the maker's model.
+* Pins: +IN -IN OUT +V -V GND (GND unused), the same order as REDROBIN, so the two swap freely.
+.subckt OPAMP_BEH INP INN OUT VP VM GND params: A0=1e6 GBW=10e6 SR=10e6 EN=3n IN=1p IQ=4m SW=1.5 RO=10
+.param C1=1n GM={2*3.14159265*GBW*C1} IMAX={SR*C1} R1={A0/GM} RN={EN*EN/(4*1.380649e-23*300)}
+.param GI={IN/sqrt(4*1.380649e-23*300/1k)} C2={1/(2*3.14159265*1k*3*GBW)}
+* input voltage noise (a resistor whose thermal noise equals EN)
+Rn INP np {RN}
+* input current noise on each input (copied from a 1k resistor's noise current)
+Va xa 0 0
+Rxa xa 0 1k
+Fa np 0 Va {GI}
+Vb xb 0 0
+Rxb xb 0 1k
+Fb INN 0 Vb {GI}
+* gain stage: transconductance with slew limit, dominant pole
+B1 0 n1 I={IMAX}*tanh(V(np,INN)*{GM}/{IMAX})
+R1 n1 0 {R1}
+Cc n1 0 {C1}
+* second pole at 3 x GBW
+E2 n2 0 n1 0 1
+R2 n2 n3 1k
+Cp n3 0 {C2}
+* output swing limit and output resistance
+B3 n4 0 V=min(max(V(n3), V(VM)+{SW}), V(VP)-{SW})
+Ro n4 OUT {RO}
+* quiescent supply current
+Iq VP VM {IQ}
+.ends OPAMP_BEH
+
+* OPA1612-like (one channel): datasheet typical values. Not the maker's model.
+.subckt OPA1612_BEH INP INN OUT VP VM GND
+X1 INP INN OUT VP VM GND OPAMP_BEH A0=3e6 GBW=40e6 SR=27e6 EN=1.1n IN=1.7p IQ=3.6m SW=1.2 RO=10
+.ends OPA1612_BEH
+
+* NE5532-like (one channel): datasheet typical values. Not the maker's model.
+.subckt NE5532_BEH INP INN OUT VP VM GND
+X1 INP INN OUT VP VM GND OPAMP_BEH A0=1e5 GBW=10e6 SR=9e6 EN=5n IN=0.7p IQ=4m SW=2 RO=15
+.ends NE5532_BEH

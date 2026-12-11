@@ -17,3 +17,4 @@ fp-info-cache
 fp-info-cache
 *.kicad_prl
 _netlist.xml
+lab-out/

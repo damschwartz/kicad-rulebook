@@ -1,0 +1,48 @@
+* Red Robin: discrete op-amp in the 2520 / 990 module format, by Damian Schwartz. MIT licence.
+* Input stage after the Neumann OA10 (PNP pair, single-ended take-off, cascoded Vbe-referenced tail source);
+* own VAS, compensation and class-A single-ended output (emitter follower + current sink).
+* Pins in 2520 order: 1 +IN, 2 -IN, 3 OUT, 4 -V, 5 GND (not connected), 6 +V.  Supply +-15...+-18 V.
+* Needs transistors.lib.
+.subckt REDROBIN INP INN OUT VP VM GND
+* tail current source (Vbe-referenced, cascoded)
+R1 VP n1 390
+Q5 n2 n1 VP BC560C_L
+Q2 n3 n2 n1 BC560C_L
+D1 n2 n4 D1N4148_L
+Q3 n5 n4 n3 BC560C_L
+* input pair, degenerated, single-ended take-off
+R11 n5 n6 100
+R12 n5 n7 100
+Q1 VM INN n6 BC560C_L
+Q4 n8 INP n7 BC560C_L
+R2 n8 VM 820
+* bias chain
+Q7 n9 n4 n10 BC560C_L
+R5 VP n10 2.7k
+Q6 n4 n9 n11 BC550C_L
+D2 n9 n12 D1N4148_L
+D3 n12 VM D1N4148_L
+R4 n11 VM 1.2k
+R6 VP n9 4.7Meg
+C2 n9 VM 10u
+* voltage amplifier with current-source load, Miller compensation
+Q9 n13 n10 n14 BC560C_L
+R7 VP n14 150
+Q8 n13 n8 VM BC550C_L
+R3 n8 n15 120
+C1 n15 n13 150p
+* class-A output: emitter follower over a current sink
+R8 n13 n16 100
+Q10 VP n16 n17 BD139_L
+R9 n17 OUT 22
+Q11 n17 n18 n19 BD139_L
+R10 n19 VM 47
+R13 VP n18 33k
+D4 n18 n20 D1N4148_L
+D5 n20 VM D1N4148_L
+C3 n18 VM 10u
+* output Zobel and local decoupling
+R14 OUT n21 47
+C4 n21 VM 2.2n
+C5 VP VM 100n
+.ends REDROBIN

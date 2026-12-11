@@ -65,8 +65,8 @@ krb doctor                                # finds kicad-cli, PyMuPDF and supplie
 claude mcp add kicad-rulebook -- krb mcp
 ```
 
-**Skills only** (any agent that reads `SKILL.md` skills: Claude Code, Cursor, Copilot, Codex and others). The six
-skills in [`skills/`](skills/) are plain folders that call the `krb` command, so they need the CLI installed:
+**Skills only** (any agent that reads `SKILL.md` skills: Claude Code, Cursor, Copilot, Codex and others). The seven
+skills in [`skills/`](skills/) are plain folders that call the `krb` command, so they need the CLI installed (except `audio-circuit-lab`, which needs ngspice):
 
 | Skill | Does |
 |---|---|
@@ -76,6 +76,7 @@ skills in [`skills/`](skills/) are plain folders that call the `krb` command, so
 | `design-review` | A prioritised review of the design, beyond the automatic checks. |
 | `bom-and-sourcing` | BOM, prices, stock, MOQ, substitutes, supplier files, Gerbers and JLC assembly files. |
 | `assembly-guide` | The printable assembly guide with checkboxes and board map. |
+| `audio-circuit-lab` | From a brief to a simulated circuit: MM phono (RIAA) or transformer mic pre, with an IC or the Red Robin discrete op-amp (2520), measured in ngspice. Needs ngspice, not `krb`. |
 
 Copy the folders you want into your agent's skills folder (for Claude Code, `~/.claude/skills/` or the project's
 `.claude/skills/`), or install them with `npx skills add damschwartz/kicad-rulebook`.

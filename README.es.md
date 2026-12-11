@@ -54,8 +54,8 @@ Plugin de Claude Code:
 
 Solo el servidor MCP: `claude mcp add kicad-rulebook -- krb mcp`.
 
-Solo las skills (cualquier agente que lea skills `SKILL.md`: Claude Code, Cursor, Copilot, Codex y otros). Las seis
-de [`skills/`](skills/) son carpetas que llaman al comando `krb`, así que necesitan la herramienta instalada:
+Solo las skills (cualquier agente que lea skills `SKILL.md`: Claude Code, Cursor, Copilot, Codex y otros). Las siete
+de [`skills/`](skills/) son carpetas que llaman al comando `krb`, así que necesitan la herramienta instalada (salvo `audio-circuit-lab`, que necesita ngspice):
 
 | Skill | Qué hace |
 |---|---|
@@ -65,6 +65,7 @@ de [`skills/`](skills/) son carpetas que llaman al comando `krb`, así que neces
 | `design-review` | Revisión del diseño por orden de riesgo, más allá de las comprobaciones automáticas. |
 | `bom-and-sourcing` | BOM, precios, stock, cantidad mínima, sustitutos, ficheros para proveedores, Gerbers y ficheros de montaje para JLC. |
 | `assembly-guide` | La guía de montaje imprimible con casillas y mapa de la placa. |
+| `audio-circuit-lab` | De un encargo a un circuito simulado: previo de phono MM (RIAA) o previo de micro con transformador, con un integrado o el Red Robin (operacional discreto 2520), medido en ngspice. Necesita ngspice, no `krb`. |
 
 Copia las carpetas que quieras en la carpeta de skills de tu agente (en Claude Code, `~/.claude/skills/` o
 `.claude/skills/` del proyecto), o instálalas con `npx skills add damschwartz/kicad-rulebook`.

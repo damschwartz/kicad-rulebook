@@ -13,8 +13,11 @@ equaliser clone assembled by JLC, and an amplifier kit build), plus two external
   in one report; text, Markdown or JSON; exit code for CI.
 - `krb bom` (CSV, Mouser, DigiKey), `krb price` / `krb search` (DigiKey v4, Mouser), `krb fab` (Gerbers +
   drill for any board house, every copper layer), `krb jlc` (adds JLC PCBA BOM/CPL), `krb assembly`
-  (PDF with real form checkboxes), `krb review`, `krb mcp` (MCP server), Claude Code plugin with six skills
+  (PDF with real form checkboxes), `krb review`, `krb mcp` (MCP server), Claude Code plugin with seven skills
   (also usable on their own in any agent that reads `SKILL.md` skills).
+- `audio-circuit-lab` skill: MM phono and transformer mic pre designed from a brief and measured in ngspice
+  (gain, RIAA error, noise, THD by harmonic, clipping), with OPA1612-like and NE5532-like behavioural models and the
+  Red Robin discrete op-amp (2520 format) at transistor level, using transistor models written for the project.
 
 ### Rules with the incident behind them
 - **CORE-011** Name every net that has a rule. A regenerated schematic renamed an unlabelled net; its net-class

@@ -1,0 +1,32 @@
+* audio-circuit-lab: Transformer-coupled mic preamp (1:n input transformer + non-inverting gain stage, 2520 style) / Red Robin (2520), discrete op-amp, transistor-level model
+.include transistors.lib
+.include redrobin.lib
+VP vp 0 15.0
+VM vm 0 -15.0
+Vs a b DC 0 AC 1 SIN(0 0.0028284 1k)
+Rsa a hot 75
+Rsb b cold 75
+Rleak b 0 100Meg
+V48 p48 0 48
+R1 p48 hot 6.81k
+R2 p48 cold 6.81k
+Rp hot tp 30
+Lp tp cold 10
+Lsec ts 0 160
+Rsw ts sec 480
+K1 Lp Lsec 0.99995
+Cw sec 0 100p
+R3 sec 0 22000
+X1 sec fb o1 vp vm 0 REDROBIN
+R5 o1 fb 10000
+R6 fb g 110
+C3 g 0 0.001
+C4 o1 o2 47u
+R7 o2 out 47
+RL out 0 10k
+
+.control
+ac dec 40 10 100k
+plot vdb(out)
+.endc
+.end
